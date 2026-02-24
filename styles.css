@@ -1,0 +1,213 @@
+:root {
+  --primary: #2563eb;
+  --accent: #f97316;
+  --text: #222;
+  --bg: #f4f6f9;
+  --radius: 12px;
+  --shadow: 0 8px 20px rgba(0,0,0,0.1);
+  --title-size: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.header{
+    position: sticky;
+    top: 0;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    box-shadow: var(--shadow);
+}
+
+.logo{
+    color: var(--primary);
+}
+
+.header-buttons{
+    display: flex;
+    gap: 15px;
+}
+
+.cart{
+    position: relative;
+}
+
+.badge{
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  background: var(--accent);
+  color: white;
+  font-size: 12px;
+  padding: 3px 6px;
+  border-radius: 50%;
+}
+
+.hero{
+    background: linear-gradient(135deg, #111, #333);
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1{
+    font-size: var(--title-size);
+    animation: fadeIn 1s ease-in;    
+}
+
+.hero::before{
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: var(--primary);
+    opacity: 0.3;
+    border-radius: 50%;
+    top: -50px;
+    right: -50px;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.filters{
+    text-align: center;
+    padding: 20px;
+}
+
+.pill{
+    padding: 8px 18px;
+    border-radius: 50px;
+    border: 1px solid var(--primary);
+    background: white;
+    margin: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.pill:hover:not(.active){
+    background: var(--primary);
+    color: white;
+}
+
+.pill.active{
+    background: var(--primary);
+    color: white;
+}
+
+.products{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 40px;
+}
+
+.card{
+    background: white;
+    padding: 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: 0.3s;
+    position: relative;
+}
+
+.card.hover{
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+}
+
+.image{
+    height: 150px;
+    background: #ddd;
+    border-radius: var(--radius);
+    margin-bottom: 15px;
+}
+
+img{
+    height: 150px
+}
+
+.old{
+    text-decoration: line-through;
+    color: gray;
+    margin-right: 8px;
+}
+
+.card[data-rating^="4.8"]{
+    border: 2px solid;
+    margin-right: 8px;
+}
+
+.sale::before{
+    content: "SALE";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--accent);
+    color: white;
+    padding: 4px 8px;
+    font-size: 12px;
+    border-radius: 6px;
+}
+
+.low-stock::after{
+    content: "Low Stock";
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: crimson;
+    color: white;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.btn{
+    padding: 8px 15px;
+    border-radius: var(--radius);
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-primary{
+    background: var(--primary);
+    color: white;
+}
+
+.btn:hover{
+    transform: scale(1.05);
+}
+
+@media (max-width: 640px) {
+    .header{
+        padding: 10px 20px;
+    }
+
+    .hero{
+        padding: 50px 15px;
+    }
+
+    .btn{
+        padding: 6px 10px;
+        font-size: 14px;
+    }
+
+    .filters{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
